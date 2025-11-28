@@ -12,7 +12,7 @@ To get started interfacing with the GC Registry container, follow these steps to
 - Create a `.env` file in the root directory and populate it with the example values in the `.env.example` file provided. Make any configuration edits as required here. 
 - On first use, from the root directory run `docker compose -f compose.override.yml up --build` to build the image and run the container cluster. The cluster is composed of four containers:
     - `gc_registry` - the FastAPI app and backend services for the registry
-    - `eventsotre` - an open-source streaming database that sequentially records registry events immutably
+    - `eventstore` - an open-source streaming database that sequentially records registry events immutably
     - `postgres_db_write` - a Postgres database container using the official image that receives write operations from the registry
     - `postgres_db_read` - the parallel read Postgres instance that is written to simultaneously to the write instance, in order to optimise the concurrent processing of read operations without being detrimental to the performance of write operations.
 - By default, the container port mappings are: 
